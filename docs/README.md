@@ -17,7 +17,7 @@ Moose is a Python-based async API and Streamlit demo that uses large language mo
 
 ## **Architecture**
 
-![Moose Architecture Placeholder](./images/moose-architecture-placeholder.svg)
+![Moose Architecture](./images/moose-architecture-placeholder.svg)
 
 ## **Component Definition**
 Moose is a modular service that accepts text and tabular inputs, resolves the requested schema or vocabulary, and runs async jobs through FastAPI-backed workers using configurable LLM providers. It integrates bundled ontologies, policy packs, privacy profiles, and user-ingested schemas to produce annotation outputs, column-typing predictions, schema-ingest artifacts, and machine-readable privacy reports for downstream processing.
@@ -44,18 +44,55 @@ Moose is a modular service that accepts text and tabular inputs, resolves the re
 | Software GitHub Repository (Moose) <https://github.com/DATAPACT/moose> |
 
 ## **How To Install**
-Moose is available in this repository. For the current installation steps, use the root README: [../README.md](../README.md).
+Moose runs as a service with Docker Compose (API, Streamlit dashboard, MongoDB), or as a Python library (Python 3.12 or newer).
 
 ### Detailed steps
 
-n/a
+1. Clone the repository and create the configuration:
+   ```bash
+   git clone https://github.com/DATAPACT/moose.git
+   cd moose
+   cp .env.example .env
+   ```
+2. Set `MOOSE_API_KEY` and `MOOSE_SECRET_KEY` in `.env`, for example with `python -c "import secrets; print(secrets.token_urlsafe(32))"`. For local use without Keycloak, set `MOOSE_AUTH_ENABLED=false`.
+3. Build and start all services:
+   ```bash
+   ./scripts/deploy.sh
+   ```
+4. Open the dashboard at `http://localhost:8501` and the API at `http://localhost:8000/docs`.
+5. As an administrator, set up the shared models on the dashboard's **Account** page ([Shared models](../README.md#shared-models)).
+
+For production behind Cloudflare Tunnel with Keycloak login, see [Cloudflare deployment](../README.md#cloudflare-deployment) and [Account login](../README.md#account-login-keycloak).
+
+To use Moose as a library instead:
+
+```bash
+pip install "moose-annotate[laya]"
+```
 
 ## **How To Use**
-For current setup and usage patterns, see the root README: [../README.md](../README.md).
+
+From the dashboard: annotate text or tables, ingest your own schema, run a privacy analysis and download the reports (`.md` and `.json`).
+
+From the API, with the header `X-API-Key`: list schemas (`GET /schemas`), annotate text or tables, analyse privacy, anonymise (`POST /anonymise`) and poll the job. All calls are shown with `curl` in [Core Usage](../README.md#core-usage-curl).
+
+From Python:
+
+```python
+import os
+from moose import Annotator, OpenRouterClient
+
+moose = Annotator(OpenRouterClient(api_key=os.environ["OPENROUTER_API_KEY"], model="openai/gpt-oss-120b"))
+moose.annotate_text("Thanks, Luca Bianchi. Your customer ID is USR 661 204.")
+```
+
+More in [docs/library.md](./library.md).
 
 ## **Other Information**
 
 Moose includes bundled semantic, legal, and policy assets under `src/moose/data` together with sample schema-ingest payloads under `examples/schema_ingest_samples`.
+
+Current version: 0.1.0 ([release](https://github.com/DATAPACT/moose/releases/tag/v0.1.0), PyPI [`moose-annotate` 0.1.0](https://pypi.org/project/moose-annotate/0.1.0/), [2nd Year Technical Release](./2nd%20Year%20Technical%20Release.md)). The `main` branch also contains the anonymisation mode, for the next release. Live demo: <https://moose-ui.zooverse.dev/> (registered users). Contact: Roberto Avogadro, SINTEF.
 
 ## **OpenAPI Specification**
 
@@ -67,3 +104,6 @@ Available from the running service at `http://localhost:8000/openapi.json`.
 | ------------- |
 | Root project README [../README.md](../README.md) |
 | Schema ingest samples [../examples/schema_ingest_samples/README.md](../examples/schema_ingest_samples/README.md) |
+| [User documentation](./User%20documentation.md) |
+| [2nd Year Technical Release](./2nd%20Year%20Technical%20Release.md) |
+| [2nd Year Release Summary](./2nd%20Year%20Release%20Summary.md) |

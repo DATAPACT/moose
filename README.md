@@ -508,7 +508,8 @@ The demo UI supports:
 
 ## Detailed Documentation
 
-- System blueprint: [docs/BLUEPRINT.md](docs/BLUEPRINT.md)
-- Developer deep dive: [docs/DEVELOPER_DEEP_DIVE.md](docs/DEVELOPER_DEEP_DIVE.md)
-- Privacy operation details: [docs/PRIVACY_OPERATION.md](docs/PRIVACY_OPERATION.md)
-- BYO schema design + guardrails: [docs/BYO_SCHEMA_DESIGN.md](docs/BYO_SCHEMA_DESIGN.md)
+- Python library: [docs/library.md](docs/library.md)
+- Tool description and architecture: [docs/README.md](docs/README.md)
+- Partner key vaults, design and limits: [docs/design/partner-keys.md](docs/design/partner-keys.md)
+- Anonymisation mode, design: [docs/design/anonymisation.md](docs/design/anonymisation.md)
+- All user documentation: [docs/User documentation.md](docs/User%20documentation.md)
